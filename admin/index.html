@@ -7,22 +7,10 @@
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <!-- Cargamos Decap CMS -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   
-  <!-- Configuración directa en el HTML para evitar el error 404 -->
   <script>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", user => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-
-    // Inicializamos el CMS con la configuración integrada
+    // 1. Configuración del CMS (inyectada)
     const config = {
       backend: {
         name: 'git-gateway',
@@ -51,8 +39,31 @@
       ]
     };
 
-    // Pasamos la configuración directamente
+    // 2. Inicializar el CMS
     CMS.init({ config });
+
+    // 3. Lógica para manejar la sesión y cerrar el widget
+    if (window.netlifyIdentity) {
+      // Refrescar el token para evitar que el CMS lo vea como expirado
+      window.netlifyIdentity.refresh().then((jwt) => {
+        console.log("Token refrescado correctamente");
+        // Cerrar el widget si está abierto
+        window.netlifyIdentity.close();
+      }).catch((err) => {
+        console.log("Error al refrescar, cerrando sesión...");
+        window.netlifyIdentity.logout();
+      });
+
+      // Escuchar el evento de login para recargar y asegurar que el CMS detecte la sesión
+      window.netlifyIdentity.on("login", (user) => {
+        // Cerramos el widget para que no bloquee la pantalla
+        window.netlifyIdentity.close();
+        // Recargamos la página para que el CMS se inicialice con el usuario logueado
+        document.location.href = "/admin/";
+      });
+    }
   </script>
+</body>
+</html>
 </body>
 </html>
