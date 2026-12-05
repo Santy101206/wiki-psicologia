@@ -7,50 +7,10 @@
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <!-- 1. Bandera de inicialización manual ANTES de cargar el script -->
-  <script>
-    window.CMS_MANUAL_INIT = true;
-  </script>
-
-  <!-- 2. Carga del script del CMS -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-
-  <!-- 3. Inicialización con la configuración completa -->
+  
   <script>
-    const config = {
-      load_config_file: false, // Ignora el archivo externo
-      backend: {
-        name: 'git-gateway',
-        branch: 'main'
-      },
-      media_folder: "images",
-      public_folder: "/images",
-      collections: [
-        {
-          name: "inicio",
-          label: "Página de Inicio",
-          files: [
-            {
-              label: "Contenido de Inicio",
-              name: "inicio",
-              file: "content/inicio.json",
-              fields: [
-                { label: "Título", name: "titulo", widget: "string" },
-                { label: "Nombre del estudiante", name: "nombre", widget: "string" },
-                { label: "Introducción (HTML permitido)", name: "introduccion", widget: "text" },
-                { label: "Imagen de banner", name: "banner", widget: "image", required: false }
-              ]
-            }
-          ]
-        }
-      ]
-    };
-
-    // Inicializar el CMS con la configuración
-    const { initCMS } = window;
-    initCMS({ config });
-
-    // Cerrar el widget de identidad al hacer login
+    // Cerrar el widget de identidad después del login para que no bloquee la pantalla
     if (window.netlifyIdentity) {
       window.netlifyIdentity.on("login", (user) => {
         window.netlifyIdentity.close();
