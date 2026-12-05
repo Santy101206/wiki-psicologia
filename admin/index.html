@@ -7,15 +7,24 @@
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
+  <!-- 1. Forzamos la inicialización manual ANTES de cargar el script del CMS -->
+  <script>
+    window.CMS_MANUAL_INIT = true;
+  </script>
+  
+  <!-- 2. Cargamos el script del CMS -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   
   <script>
-    // 1. Configuración del CMS (inyectada)
+    // 3. Definimos la configuración completa
     const config = {
       backend: {
         name: 'git-gateway',
         branch: 'main'
       },
+      // ESTA ES LA LÍNEA CLAVE: Le dice al CMS que NO busque el archivo config.yml
+      load_config_file: false, 
+      
       media_folder: "images",
       public_folder: "/images",
       collections: [
@@ -39,31 +48,19 @@
       ]
     };
 
-    // 2. Inicializar el CMS
-    CMS.init({ config });
+    // 4. Inicializamos el CMS con la configuración
+    const { initCMS } = window;
+    initCMS({ config });
 
-    // 3. Lógica para manejar la sesión y cerrar el widget
+    // 5. Lógica para cerrar el widget de identidad y evitar que bloquee los clics
     if (window.netlifyIdentity) {
-      // Refrescar el token para evitar que el CMS lo vea como expirado
-      window.netlifyIdentity.refresh().then((jwt) => {
-        console.log("Token refrescado correctamente");
-        // Cerrar el widget si está abierto
-        window.netlifyIdentity.close();
-      }).catch((err) => {
-        console.log("Error al refrescar, cerrando sesión...");
-        window.netlifyIdentity.logout();
-      });
-
-      // Escuchar el evento de login para recargar y asegurar que el CMS detecte la sesión
       window.netlifyIdentity.on("login", (user) => {
         // Cerramos el widget para que no bloquee la pantalla
         window.netlifyIdentity.close();
-        // Recargamos la página para que el CMS se inicialice con el usuario logueado
+        // Recargamos para que el CMS detecte la sesión
         document.location.href = "/admin/";
       });
     }
   </script>
-</body>
-</html>
 </body>
 </html>
