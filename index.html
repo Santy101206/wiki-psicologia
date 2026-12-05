@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - Wiki Procesos Psicológicos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Netlify Identity Widget para autenticación -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html" class="activo">Inicio</a></li>
+    <li><a href="generalidades.html">Generalidades</a></li>
+    <li><a href="analisis.html">Análisis Integrador</a></li>
+    <li><a href="actividad.html">Actividad Interactiva</a></li>
+    <li><a href="multimedia.html">Video y Recursos</a></li>
+    <li><a href="conclusiones.html">Conclusiones y Referencias</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h1 id="titulo">Integración de los Procesos Psicológicos: Memoria, Motivación y Pensamiento</h1>
+  <p><strong>Fase 5 - Procesos Psicológicos - UNAD</strong></p>
+  <p><strong>Estudiante:</strong> <span id="nombre-estudiante">[TU NOMBRE COMPLETO]</span></p>
+  <p><strong>Fecha:</strong> Diciembre 2026</p>
+
+  <img id="banner" src="images/banner.jpg" alt="Psicología cognitiva" class="imagen-editable" style="width:100%; max-height:300px; object-fit:cover;">
+  <p class="pie-foto">Imagen alusiva a la psicología cognitiva</p>
+
+  <h2>Introducción</h2>
+  <div id="introduccion">
+    <p>Bienvenido a esta Wiki académica. Aquí encontrarás un recorrido integrador por tres procesos psicológicos fundamentales: la memoria (proceso básico), la motivación (proceso activador) y el pensamiento (proceso superior). A lo largo de estas páginas exploraremos sus definiciones, funciones y, sobre todo, la forma en que se interrelacionan dinámicamente en la vida cotidiana.</p>
+    <p>Estudiar la integración de estos procesos es crucial porque la conducta humana no surge de módulos aislados. Cuando recordamos algo, lo hacemos motivados por un objetivo y mediados por interpretaciones del pensamiento. Comprender esta red es esencial para cualquier psicólogo en formación.</p>
+    <p>La memoria aporta el material (lo que sabemos), la motivación da dirección y energía (hacia dónde vamos), y el pensamiento transforma y retroalimenta (cómo decidimos). Juntos forman un sistema dinámico que explica gran parte de nuestro comportamiento.</p>
+  </div>
+
+  <a href="/admin/" class="btn-editar" title="Editar contenido">✎</a>
+</main>
+
+<footer>
+  Fase 5 - Procesos Psicológicos - UNAD - [Tu nombre]
+</footer>
+
+<script>
+  // Cargar contenido desde JSON si existe
+  fetch('content/inicio.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => {
+      if (data.titulo) document.getElementById('titulo').textContent = data.titulo;
+      if (data.nombre) document.getElementById('nombre-estudiante').textContent = data.nombre;
+      if (data.introduccion) document.getElementById('introduccion').innerHTML = data.introduccion;
+      if (data.banner) document.getElementById('banner').src = data.banner;
+    })
+    .catch(() => console.log('Usando contenido por defecto'));
+
+  // Redirección después del login de Netlify Identity
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
