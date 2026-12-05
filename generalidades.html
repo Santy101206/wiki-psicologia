@@ -69,5 +69,18 @@
   <a href="/admin/" class="btn-editar" title="Editar contenido">✎</a>
 </main>
 <footer>Fase 5 - Procesos Psicológicos - UNAD - [Tu nombre]</footer>
+  <script>
+  fetch('content/generalidades.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => {
+      // Cambia las imágenes si los IDs coinciden (debes agregar id="manuscrito" a la etiqueta img correspondiente)
+      const imgManuscrito = document.querySelector('img[alt*="manuscrito"]');
+      if (imgManuscrito && data.manuscrito) imgManuscrito.src = data.manuscrito;
+
+      const imgCuadro = document.querySelector('img[alt*="Cuadro"]');
+      if (imgCuadro && data.cuadro) imgCuadro.src = data.cuadro;
+    })
+    .catch(() => console.log('Usando contenido por defecto'));
+</script>
 </body>
 </html>
