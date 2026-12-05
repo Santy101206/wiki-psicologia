@@ -7,7 +7,7 @@
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <!-- 1. Bandera para evitar la auto-inicialización -->
+  <!-- 1. Bandera de inicialización manual ANTES de cargar el script -->
   <script>
     window.CMS_MANUAL_INIT = true;
   </script>
@@ -15,12 +15,10 @@
   <!-- 2. Carga del script del CMS -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 
-  <!-- 3. Inicialización manual con configuración completa -->
+  <!-- 3. Inicialización con la configuración completa -->
   <script>
     const config = {
-      // ESTA LÍNEA ES LA SOLUCIÓN AL ERROR 404
-      load_config_file: false,
-      
+      load_config_file: false, // Ignora el archivo externo
       backend: {
         name: 'git-gateway',
         branch: 'main'
@@ -48,11 +46,11 @@
       ]
     };
 
-    // Inicializar el CMS
+    // Inicializar el CMS con la configuración
     const { initCMS } = window;
     initCMS({ config });
 
-    // Lógica para cerrar el widget de identidad tras el login
+    // Cerrar el widget de identidad al hacer login
     if (window.netlifyIdentity) {
       window.netlifyIdentity.on("login", (user) => {
         window.netlifyIdentity.close();
