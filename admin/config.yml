@@ -5,6 +5,10 @@ backend:
 media_folder: "images"
 public_folder: "/images"
 
+# ESTO ES LO NUEVO: Habilita la edición en vivo haciendo clic en los textos
+publish_mode: editorial_workflow # Opcional, pero útil para guardar borradores
+display_url: https://wiki-psicologia-jen.netlify.app # Cambia esto por tu nueva URL de Netlify
+
 collections:
   - name: "paginas"
     label: "Páginas de la Wiki"
@@ -15,7 +19,7 @@ collections:
         fields:
           - { label: "Título", name: "titulo", widget: "string" }
           - { label: "Nombre del estudiante", name: "nombre", widget: "string" }
-          - { label: "Introducción (HTML)", name: "introduccion", widget: "text" }
+          - { label: "Introducción", name: "introduccion", widget: "markdown" }
           - { label: "Imagen de banner", name: "banner", widget: "image", required: false }
           
       - label: "2. Generalidades"
@@ -29,8 +33,8 @@ collections:
         name: "analisis"
         file: "content/analisis.json"
         fields:
-          - { label: "Respuesta Orientadora (HTML)", name: "respuesta", widget: "text" }
-          - { label: "Caso Práctico (HTML)", name: "caso", widget: "text" }
+          - { label: "Respuesta Orientadora", name: "respuesta", widget: "markdown" }
+          - { label: "Caso Práctico", name: "caso", widget: "markdown" }
           - { label: "Diagrama de Flujo (Imagen)", name: "diagrama", widget: "image", required: false }
           
       - label: "4. Actividad Interactiva"
@@ -38,16 +42,16 @@ collections:
         file: "content/actividad.json"
         fields:
           - { label: "Imagen de los 10 objetos", name: "imagen_objetos", widget: "image", required: false }
-          - { label: "Explicación (HTML)", name: "explicacion", widget: "text" }
+          - { label: "Explicación", name: "explicacion", widget: "markdown" }
           
       - label: "5. Video y Multimedia"
         name: "multimedia"
         file: "content/multimedia.json"
         fields:
-          - { label: "ID del Video de YouTube", name: "video_id", widget: "string", hint: "Ejemplo: dQw4w9WgXcQ" }
+          - { label: "ID del Video de YouTube", name: "video_id", widget: "string" }
           
       - label: "6. Conclusiones"
         name: "conclusiones"
         file: "content/conclusiones.json"
         fields:
-          - { label: "Conclusiones (HTML)", name: "texto", widget: "text" }
+          - { label: "Conclusiones", name: "texto", widget: "markdown" }
