@@ -4,13 +4,55 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panel de administración - Wiki Psicológica</title>
-  
-  <!-- Esta etiqueta fuerza al CMS a buscar el archivo de configuración en la ruta correcta -->
-  <link href="config.yml" type="text/yaml" rel="cms-config-url">
-  
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
+  <!-- Cargamos Decap CMS -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  
+  <!-- Configuración directa en el HTML para evitar el error 404 -->
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+
+    // Inicializamos el CMS con la configuración integrada
+    const config = {
+      backend: {
+        name: 'git-gateway',
+        branch: 'main'
+      },
+      media_folder: "images",
+      public_folder: "/images",
+      collections: [
+        {
+          name: "inicio",
+          label: "Página de Inicio",
+          files: [
+            {
+              label: "Contenido de Inicio",
+              name: "inicio",
+              file: "content/inicio.json",
+              fields: [
+                { label: "Título", name: "titulo", widget: "string" },
+                { label: "Nombre del estudiante", name: "nombre", widget: "string" },
+                { label: "Introducción (HTML permitido)", name: "introduccion", widget: "text" },
+                { label: "Imagen de banner", name: "banner", widget: "image", required: false }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    // Pasamos la configuración directamente
+    CMS.init({ config });
+  </script>
 </body>
 </html>
