@@ -7,24 +7,24 @@
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <!-- 1. Forzamos la inicialización manual ANTES de cargar el script del CMS -->
+  <!-- 1. Bandera para evitar la auto-inicialización -->
   <script>
     window.CMS_MANUAL_INIT = true;
   </script>
-  
-  <!-- 2. Cargamos el script del CMS -->
+
+  <!-- 2. Carga del script del CMS -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-  
+
+  <!-- 3. Inicialización manual con configuración completa -->
   <script>
-    // 3. Definimos la configuración completa
     const config = {
+      // ESTA LÍNEA ES LA SOLUCIÓN AL ERROR 404
+      load_config_file: false,
+      
       backend: {
         name: 'git-gateway',
         branch: 'main'
       },
-      // ESTA ES LA LÍNEA CLAVE: Le dice al CMS que NO busque el archivo config.yml
-      load_config_file: false, 
-      
       media_folder: "images",
       public_folder: "/images",
       collections: [
@@ -48,16 +48,14 @@
       ]
     };
 
-    // 4. Inicializamos el CMS con la configuración
+    // Inicializar el CMS
     const { initCMS } = window;
     initCMS({ config });
 
-    // 5. Lógica para cerrar el widget de identidad y evitar que bloquee los clics
+    // Lógica para cerrar el widget de identidad tras el login
     if (window.netlifyIdentity) {
       window.netlifyIdentity.on("login", (user) => {
-        // Cerramos el widget para que no bloquee la pantalla
         window.netlifyIdentity.close();
-        // Recargamos para que el CMS detecte la sesión
         document.location.href = "/admin/";
       });
     }
